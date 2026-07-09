@@ -21,7 +21,7 @@ export const Input = forwardRef<TextInput, InputProps>(
         <View
           className={cn(
             'flex-row items-center border border-input bg-background rounded-xl px-4 py-3',
-            isFocused && 'border-primary shadow-sm shadow-primary/20',
+            isFocused && 'border-primary',
             error && 'border-destructive',
             props.editable === false && 'opacity-60 bg-slate-50 dark:bg-slate-900',
             className

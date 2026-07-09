@@ -1,9 +1,14 @@
 import axios from 'axios';
-import { storage } from '../store/mmkv'; // We will create this mmkv wrapper next
+import { Platform } from 'react-native';
+import { storage } from '../store/mmkv';
+import { store } from '../store/store';
+import { logout } from '../store/slices/authSlice';
 
 // Configure base URL here. For local development you might use your IP address for physical devices
 // or localhost / 10.0.2.2 for emulators.
-export const API_URL = 'http://localhost:3000/api';
+export const API_URL = Platform.OS === 'android' 
+  ? 'http://10.0.2.2:3005/api' 
+  : 'http://localhost:3005/api';
 
 const axiosInstance = axios.create({
   baseURL: API_URL,
@@ -31,8 +36,9 @@ axiosInstance.interceptors.request.use(
 axiosInstance.interceptors.response.use(
   (response) => response,
   (error) => {
-    // We can dispatch a logout action here via a global store mechanism
-    // if error.response.status === 401
+    if (error.response && error.response.status === 401) {
+      store.dispatch(logout());
+    }
     return Promise.reject(error);
   }
 );
