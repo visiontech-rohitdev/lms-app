@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, ScrollView } from 'react-native';
+import { View, ScrollView, ActivityIndicator, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAppSelector } from '../../src/store/hooks';
 import { Header } from '../../src/components/dashboard/Header';
@@ -7,25 +7,9 @@ import { StatsOverview } from '../../src/components/dashboard/StatsOverview';
 import { LiveClassCard } from '../../src/components/dashboard/LiveClassCard';
 import { ProgressCarousel } from '../../src/components/dashboard/ProgressCarousel';
 import { Announcements } from '../../src/components/dashboard/Announcements';
+import { useMyEnrollments, useStudentInformation } from '../../src/hooks/useDashboard';
 
-// Mock Data for Phase 10
-const mockCourses = [
-  {
-    id: '1',
-    title: 'React Native Masterclass',
-    progress: 60,
-    totalModules: 10,
-    completedModules: 6,
-  },
-  {
-    id: '2',
-    title: 'Advanced UI/UX Design',
-    progress: 25,
-    totalModules: 8,
-    completedModules: 2,
-  },
-];
-
+// removed mockCourses as we fetch from API
 const mockAnnouncements = [
   {
     id: '1',
@@ -43,6 +27,8 @@ const mockAnnouncements = [
 
 export default function DashboardScreen() {
   const { user } = useAppSelector((state) => state.auth);
+  const { data: courses, isLoading: isCoursesLoading } = useMyEnrollments();
+  const { data: studentInfo } = useStudentInformation();
 
   return (
     <SafeAreaView className="flex-1 bg-slate-50" edges={['top']}>
@@ -53,8 +39,8 @@ export default function DashboardScreen() {
       >
         <View className="px-6 pt-6">
           <Header 
-            userName={user?.email?.split('@')[0] || 'Student'} 
-            avatarLetter={user?.email?.charAt(0).toUpperCase() || 'S'} 
+            userName={studentInfo?.name || user?.email?.split('@')[0] || 'Student'} 
+            avatarLetter={studentInfo?.name?.charAt(0).toUpperCase() || user?.email?.charAt(0).toUpperCase() || 'S'} 
           />
           
           <StatsOverview vCoinBalance={1250} rank={14} />
@@ -68,10 +54,17 @@ export default function DashboardScreen() {
           />
         </View>
 
-        <ProgressCarousel 
-          courses={mockCourses} 
-          onResume={(id) => console.log('Resuming course', id)} 
-        />
+        {isCoursesLoading ? (
+          <View className="py-8 items-center justify-center">
+            <ActivityIndicator size="large" color="#4f46e5" />
+            <Text className="text-gray-500 mt-2 text-sm">Loading your courses...</Text>
+          </View>
+        ) : (
+          <ProgressCarousel 
+            courses={courses || []} 
+            onResume={(id) => console.log('Resuming course', id)} 
+          />
+        )}
 
         <Announcements items={mockAnnouncements} />
 

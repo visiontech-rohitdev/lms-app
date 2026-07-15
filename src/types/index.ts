@@ -5,12 +5,20 @@ export interface User {
   createdAt: string;
 }
 
+export interface Education {
+  degree: string;
+  institution: string;
+  year: string;
+}
+
 export interface StudentInformation {
   userId: string;
   name: string;
   phone: string;
   address: string;
   gender: 'MALE' | 'FEMALE' | 'OTHER';
+  education?: Education[];
+  skills?: string[];
 }
 
 export interface Enrollment {
@@ -18,6 +26,14 @@ export interface Enrollment {
   studentId: string;
   programId: string;
   status: 'ACTIVE' | 'COMPLETED' | 'DROPPED';
+}
+
+export interface DashboardCourse {
+  id: string;
+  title: string;
+  progress: number;
+  totalModules: number;
+  completedModules: number;
 }
 
 export interface TrainingProgress {
@@ -54,4 +70,33 @@ export interface AuthResponse {
 export interface ApiError {
   message: string;
   status: number;
+}
+
+export interface UnifiedTopic {
+  _id: string;
+  id?: string;
+  title: string;
+  contentType: 'VIDEO' | 'PDF' | 'EXAM' | 'TEXT' | 'DOCUMENT' | string;
+  description?: string;
+  duration?: number;
+  url?: string;
+  completed?: boolean;
+}
+
+export interface UnifiedChapter {
+  _id: string;
+  id?: string;
+  title: string;
+  description?: string;
+  order: number;
+  topics: UnifiedTopic[];
+  completed?: boolean;
+}
+
+export interface UnifiedStructure {
+  _id?: string;
+  id?: string;
+  title: string;
+  description?: string;
+  chapters: UnifiedChapter[];
 }

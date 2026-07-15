@@ -55,8 +55,8 @@ function RootLayoutNav() {
     if (!isAuthenticated && !inAuthGroup) {
       // Redirect to the login page.
       router.replace('/(auth)/login' as any);
-    } else if (isAuthenticated && inAuthGroup) {
-      // Redirect away from the login page.
+    } else if (isAuthenticated && (inAuthGroup || segments.length === 0)) {
+      // Redirect away from the login page or root.
       router.replace('/(tabs)' as any);
     }
   }, [isAuthenticated, isLoading, segments, router]);
