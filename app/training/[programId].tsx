@@ -21,10 +21,17 @@ export default function UnifiedViewerScreen() {
   };
 
   const handleTopicPress = (chapterId: string, topic: UnifiedTopic) => {
-    // For now, just mark it as complete if it's not completed
-    if (!topic.completed && !markCompleteMutation.isPending) {
-      markCompleteMutation.mutate({ chapterId, topicId: topic._id || topic.id! });
-    }
+    router.push({
+      pathname: '/training/player',
+      params: {
+        programId: programId as string,
+        chapterId: chapterId,
+        topicId: (topic._id || topic.id) as string,
+        topicTitle: topic.title,
+        contentType: topic.contentType,
+        topicUrl: topic.url || ''
+      }
+    });
   };
 
   const renderTopicIcon = (type: string, isCompleted: boolean) => {
