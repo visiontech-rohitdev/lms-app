@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, Dimensions, ActivityIndicator } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, Dimensions, ActivityIndicator, Alert } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ArrowLeft, PlayCircle, FileText, CheckCircle, Info, DownloadCloud } from 'lucide-react-native';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { WebView } from 'react-native-webview';
+import { useMarkTopicComplete } from '../../../src/hooks/useTraining';
 
 const { width } = Dimensions.get('window');
 const PLAYER_HEIGHT = width * (9 / 16); // 16:9 aspect ratio
@@ -21,6 +22,26 @@ export default function CoursePlayerScreen() {
   }>();
 
   const [activeTab, setActiveTab] = useState<'overview' | 'resources'>('overview');
+
+  const markCompleteMutation = useMarkTopicComplete(programId as string);
+
+  const handleMarkComplete = () => {
+    if (markCompleteMutation.isPending) return;
+    
+    markCompleteMutation.mutate(
+      { chapterId: chapterId as string, topicId: topicId as string },
+      {
+        onSuccess: () => {
+          Alert.alert('Success', 'Topic marked as complete!', [
+            { text: 'OK', onPress: () => router.back() }
+          ]);
+        },
+        onError: (error) => {
+          Alert.alert('Error', 'Failed to mark topic as complete. Please try again.');
+        }
+      }
+    );
+  };
 
   const videoSource = topicUrl || 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4';
   const player = useVideoPlayer(videoSource, player => {
@@ -146,14 +167,18 @@ export default function CoursePlayerScreen() {
       {/* Bottom Action Bar */}
       <View className="absolute bottom-0 left-0 right-0 bg-white border-t border-slate-200 p-4 shadow-lg shadow-black pb-8">
         <TouchableOpacity 
-          className="bg-emerald-500 py-3.5 rounded-xl flex-row items-center justify-center active:bg-emerald-600"
-          onPress={() => {
-            // Placeholder for Phase 20
-            alert('Marking completion will be implemented in Phase 20');
-          }}
+          className={`py-3.5 rounded-xl flex-row items-center justify-center ${markCompleteMutation.isPending ? 'bg-emerald-400' : 'bg-emerald-500 active:bg-emerald-600'}`}
+          onPress={handleMarkComplete}
+          disabled={markCompleteMutation.isPending}
         >
-          <CheckCircle size={20} color="#ffffff" className="mr-2" />
-          <Text className="text-white font-bold text-base">Mark as Complete</Text>
+          {markCompleteMutation.isPending ? (
+            <ActivityIndicator size="small" color="#ffffff" className="mr-2" />
+          ) : (
+            <CheckCircle size={20} color="#ffffff" className="mr-2" />
+          )}
+          <Text className="text-white font-bold text-base">
+            {markCompleteMutation.isPending ? 'Marking...' : 'Mark as Complete'}
+          </Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>
