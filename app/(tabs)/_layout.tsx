@@ -1,5 +1,5 @@
 import { Tabs } from 'expo-router';
-import { Home, User, BookOpen } from 'lucide-react-native';
+import { Home, User, BookOpen, ClipboardList } from 'lucide-react-native';
 import { View } from 'react-native';
 
 export default function TabsLayout() {
@@ -42,6 +42,13 @@ export default function TabsLayout() {
         options={{
           title: 'Profile',
           tabBarIcon: ({ color, size }) => <User color={color} size={size} />,
+        }}
+      />
+      <Tabs.Screen
+        name="exams"
+        options={{
+          title: 'Exams',
+          tabBarIcon: ({ color, size }) => <ClipboardList color={color} size={size} />,
         }}
       />
     </Tabs>
