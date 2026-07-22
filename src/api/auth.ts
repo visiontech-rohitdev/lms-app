@@ -10,7 +10,7 @@ export const login = async (data: any): Promise<AuthResponse> => {
   const response = await axiosInstance.post('/login', data);
   return response.data;
 };
-
+ 
 export const sendOtp = async (data: { email: string }): Promise<{ message: string }> => {
   const response = await axiosInstance.post('/user/send-otp', data);
   return response.data;

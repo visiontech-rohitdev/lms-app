@@ -15,3 +15,31 @@ export interface ExamListResponse {
   exams: Exam[];
   total: number;
 }
+
+export interface Option {
+  id: string;
+  text: string;
+}
+
+export interface Question {
+  id: string;
+  text: string;
+  marks: number;
+  options: Option[];
+}
+
+export interface ExamDetails extends Exam {
+  questions: Question[];
+}
+
+export interface ExamSubmissionPayload {
+  examId: string;
+  answers: Record<string, string>;
+  timeSpent?: number;
+}
+
+export interface ExamSubmissionResponse {
+  success: boolean;
+  score?: number;
+  message?: string;
+}

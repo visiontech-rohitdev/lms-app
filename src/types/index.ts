@@ -67,6 +67,21 @@ export interface AuthResponse {
   token: string;
 }
 
+export interface Certificate {
+  _id: string;
+  certificateId: string;
+  certificateType: string;
+  metadata?: {
+    programTitle?: string;
+    fullName?: string;
+    companyName?: string;
+    startDate?: string;
+    endDate?: string;
+  };
+  createdAt: string;
+  status: 'ACTIVE' | 'REVOKED';
+}
+
 export interface ApiError {
   message: string;
   status: number;

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, FlatList, ActivityIndicator, RefreshControl } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Clock, Award, ChevronRight, FileText } from 'lucide-react-native';
+import { useRouter } from 'expo-router';
 import { useExams } from '../../src/hooks/useExam';
 import { Exam, ExamStatus } from '../../src/types/exam';
 
@@ -13,6 +14,7 @@ const FILTER_TABS: { label: string; value: string }[] = [
 ];
 
 export default function ExamsScreen() {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<string>('all');
   const { data, isLoading, isError, refetch, isFetching } = useExams(activeTab);
 
@@ -40,7 +42,11 @@ export default function ExamsScreen() {
     <TouchableOpacity 
       className="bg-white p-4 rounded-xl mb-4 border border-slate-200 shadow-sm shadow-slate-100"
       activeOpacity={0.7}
-      onPress={() => console.log('Navigate to exam details', item.id)}
+      onPress={() => {
+        if (item.status === 'active') {
+          router.push(`/exam/${item.id}`);
+        }
+      }}
     >
       <View className="flex-row justify-between items-start mb-3">
         <View className={`px-2.5 py-1 rounded-full ${getStatusColor(item.status).split(' ')[0]}`}>

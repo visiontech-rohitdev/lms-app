@@ -1,5 +1,9 @@
 import apiClient from './axios';
-import { StudentInformation, DashboardCourse } from '../types';
+import { StudentInformation, DashboardCourse, Certificate } from '../types';
+import * as FileSystem from 'expo-file-system';
+import * as Sharing from 'expo-sharing';
+import { storage } from '../store/mmkv';
+import { API_URL } from './axios';
 
 const GENDER_MAP: Record<number, 'MALE' | 'FEMALE' | 'OTHER'> = {
   1: 'MALE',
@@ -110,4 +114,39 @@ export const updateProfile = async (data: Partial<StudentInformation>): Promise<
   
   const response = await apiClient.put('/user/profile', payload);
   return response.data;
+};
+
+export const getCertificates = async (): Promise<Certificate[]> => {
+  try {
+    const response = await apiClient.get('/student/certificates');
+    return response.data?.data || response.data || [];
+  } catch (error) {
+    console.error('Error fetching certificates:', error);
+    return [];
+  }
+};
+
+export const downloadAndShareCertificate = async (id: string, fileName: string): Promise<boolean> => {
+  try {
+    const token = storage.getString('auth_token');
+    const downloadResumable = FileSystem.createDownloadResumable(
+      `${API_URL}/student/certificate/${id}/download`,
+      FileSystem.documentDirectory + fileName,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      }
+    );
+    
+    const result = await downloadResumable.downloadAsync();
+    if (result?.uri) {
+      await Sharing.shareAsync(result.uri);
+      return true;
+    }
+    return false;
+  } catch (error) {
+    console.error('Error downloading certificate:', error);
+    return false;
+  }
 };

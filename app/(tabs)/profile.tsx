@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, ScrollView, ActivityIndicator, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { Mail, Phone, MapPin, User as UserIcon, Calendar, Edit3, Shield, BookOpen, Star, Settings } from 'lucide-react-native';
+import { Mail, Phone, MapPin, User as UserIcon, Calendar, Edit3, Shield, BookOpen, Star, Settings, Award, ChevronRight } from 'lucide-react-native';
 import { useAppSelector } from '../../src/store/hooks';
 import { useStudentInformation } from '../../src/hooks/useDashboard';
 import { ProfileInfoItem } from '../../src/components/profile/ProfileInfoItem';
@@ -120,6 +120,23 @@ export default function ProfileScreen() {
             </View>
           )}
         </View>
+
+        <TouchableOpacity 
+          className="bg-white rounded-3xl p-6 shadow-sm shadow-slate-200 mb-6 flex-row items-center justify-between"
+          onPress={() => router.push('/certificates' as any)}
+          activeOpacity={0.7}
+        >
+          <View className="flex-row items-center">
+            <View className="w-10 h-10 rounded-full bg-indigo-50 items-center justify-center mr-4">
+              <Award size={20} color="#4f46e5" />
+            </View>
+            <View>
+              <Text className="text-base font-bold text-slate-900">My Certificates</Text>
+              <Text className="text-xs text-slate-500">View and download your earned certificates</Text>
+            </View>
+          </View>
+          <ChevronRight size={20} color="#cbd5e1" />
+        </TouchableOpacity>
       </ScrollView>
     </SafeAreaView>
   );

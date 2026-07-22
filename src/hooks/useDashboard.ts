@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { getStudentInformation, getMyEnrollments, updateProfile } from '../api/student';
-import { StudentInformation, DashboardCourse } from '../types';
+import { getStudentInformation, getMyEnrollments, updateProfile, getCertificates } from '../api/student';
+import { StudentInformation, DashboardCourse, Certificate } from '../types';
 
 export const useStudentInformation = () => {
   return useQuery<StudentInformation, Error>({
@@ -23,5 +23,12 @@ export const useUpdateProfile = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['studentInformation'] });
     },
+  });
+};
+
+export const useCertificates = () => {
+  return useQuery<Certificate[], Error>({
+    queryKey: ['certificates'],
+    queryFn: getCertificates,
   });
 };
