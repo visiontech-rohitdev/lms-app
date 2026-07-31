@@ -54,6 +54,18 @@ export interface VCoinWallet {
   balance: number;
 }
 
+export interface VCoinTransaction {
+  _id: string;
+  walletId: string;
+  studentId: string;
+  amount: number;
+  type: 'CREDIT' | 'DEBIT';
+  source: string;
+  referenceId?: string;
+  description: string;
+  createdAt: string;
+}
+
 export interface Job {
   id: string;
   title: string;

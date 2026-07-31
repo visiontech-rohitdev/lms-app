@@ -79,7 +79,7 @@ export default function ProfileScreen() {
               <ProfileInfoItem icon={Phone} label="Phone Number" value={studentInfo?.phone || 'Not provided'} />
               <ProfileInfoItem icon={MapPin} label="Address" value={studentInfo?.address || 'Not provided'} />
               <ProfileInfoItem icon={UserIcon} label="Gender" value={studentInfo?.gender ? studentInfo.gender.charAt(0) + studentInfo.gender.slice(1).toLowerCase() : 'Not provided'} />
-              
+
               {studentInfo?.education && studentInfo.education.length > 0 && (
                 <>
                   <View className="mt-6 mb-2">
@@ -120,6 +120,23 @@ export default function ProfileScreen() {
             </View>
           )}
         </View>
+
+        <TouchableOpacity 
+          className="bg-white rounded-3xl p-6 shadow-sm shadow-slate-200 mb-4 flex-row items-center justify-between"
+          onPress={() => router.push('/wallet' as any)}
+          activeOpacity={0.7}
+        >
+          <View className="flex-row items-center">
+            <View className="w-10 h-10 rounded-full bg-amber-50 items-center justify-center mr-4">
+              <Award size={20} color="#eab308" />
+            </View>
+            <View>
+              <Text className="text-base font-bold text-slate-900">VCoin Wallet</Text>
+              <Text className="text-xs text-slate-500">View your earned VCoins and history</Text>
+            </View>
+          </View>
+          <ChevronRight size={20} color="#cbd5e1" />
+        </TouchableOpacity>
 
         <TouchableOpacity 
           className="bg-white rounded-3xl p-6 shadow-sm shadow-slate-200 mb-6 flex-row items-center justify-between"
