@@ -115,3 +115,5 @@ export interface UnifiedStructure {
   description?: string;
   chapters: UnifiedChapter[];
 }
+
+export * from './project';
